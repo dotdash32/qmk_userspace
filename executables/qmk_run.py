@@ -152,8 +152,10 @@ def pick_action():
     return action
 
 
-def run_qmk_cmd(action: Action, keyboard: str, keymap: str) -> int:
+def run_qmk_cmd(action: Action, keyboard: str, keymap: str, parallel: int) -> int:
     cmd = ["qmk", action.value, "-kb", keyboard, "-km", keymap]
+    if (parallel is not None):
+        cmd += ["-j", parallel]
     print(f"\n> {' '.join(cmd)}")
     print(f"  (cwd: {QMK_FIRMWARE})\n")
     return subprocess.run(cmd, cwd=QMK_FIRMWARE).returncode
@@ -188,6 +190,10 @@ def main():
         "-a", "--action", choices=list(Action), type=lambda a: Action(a.lower()),
         help="Action to perform (skip action picker)",
     )
+    parser.add_argument(
+        "-j", "--parallel", nargs="?", const="0",
+        help="Set number of parallel make jobs, 0 means unlimited"
+    )
     args = parser.parse_args()
 
     targets = load_targets()
@@ -200,7 +206,7 @@ def main():
 
     print(f"action: {action}")
     if action == Action.COMPILE or action == Action.FLASH:
-        rc = run_qmk_cmd(action, keyboard, keymap)
+        rc = run_qmk_cmd(action, keyboard, keymap, args.parallel)
     else:
         rc = run_jsonc(action, keyboard, keymap)
 
