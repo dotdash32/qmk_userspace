@@ -135,6 +135,22 @@
 #define DD_L4_THM_R  KC_TRNS, KC_TRNS, KC_TRNS
 
 // ============================================================
+// Layer 4 - Numpad CAD version, on left hand
+// ============================================================
+
+#define DD_4C_TOP_L  LCTL(KC_LEFT), KC_P7, KC_P8, KC_P9, LCTL(KC_RGHT)
+#define DD_4C_TOP_R  DD_LWRD_PAD, KC_PSLS, KC_PAST, KC_PMNS, KC_NUM
+
+#define DD_4C_HRM_L  RALT_T(KC_P0), RCTL_T(KC_P4), LT(_NUM,KC_P5), LSFT_T(KC_P6), LALT_T(KC_TAB)
+#define DD_4C_HRM_R  KC_X, RSFT_T(KC_A), LT(_NUM,KC_B), RCTL_T(KC_C), RALT_T(KC_PPLS)
+
+#define DD_4C_BOT_L  LSFT_T(KC_PENT), LCTL_T(KC_P1), LALT_T(KC_P2), LGUI_T(KC_P3), KC_PDOT
+#define DD_4C_BOT_R  KC_COMM, LGUI_T(KC_D), LALT_T(KC_E), LCTL_T(KC_F), RSFT_T(KC_PSLS)
+
+#define DD_4C_THM_L  SH_OS, KC_TRNS, KC_TRNS
+#define DD_4C_THM_R  KC_TRNS, KC_TRNS, KC_TRNS
+
+// ============================================================
 // Layer 5 - Mouse
 // ============================================================
 

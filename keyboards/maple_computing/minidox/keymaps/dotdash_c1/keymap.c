@@ -27,10 +27,10 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         DD_L3_THM_L, DD_L3_THM_R
     ),
     [_NUMPAD] = DD_APPLY(LAYOUT_split_3x5_3,
-        DD_L4_TOP_L, DD_L4_TOP_R,
-        DD_L4_HRM_L, DD_L4_HRM_R,
-        DD_L4_BOT_L, DD_L4_BOT_R,
-        DD_L4_THM_L, DD_L4_THM_R
+        DD_4C_TOP_L, DD_4C_TOP_R,
+        DD_4C_HRM_L, DD_4C_HRM_R,
+        DD_4C_BOT_L, DD_4C_BOT_R,
+        DD_4C_THM_L, DD_4C_THM_R
     ),
     [_MOUSE] = DD_APPLY(LAYOUT_split_3x5_3,
         DD_L5_TOP_L, DD_L5_TOP_R,

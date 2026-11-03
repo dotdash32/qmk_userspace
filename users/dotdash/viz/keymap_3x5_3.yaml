@@ -179,7 +179,44 @@ layers:
   - '2'
   - '3'
   - ENT
-  - ANY(SH OS)
+  - {t: ▽, type: trans}
+  - {type: held}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  Numpad CAD:
+  - Lctl+Left
+  - NP_7
+  - NP_8
+  - NP_9
+  - Lctl+Rght
+  - Lwrd Pad
+  - NP_/
+  - NP_*
+  - NP_-
+  - Num Lock
+  - {t: NP_0, h: RALT}
+  - {t: NP_4, h: RCTL}
+  - {t: NP_5, h: Num}
+  - {t: NP_6, h: LSFT}
+  - Tab
+  - X
+  - {t: A, h: RSFT}
+  - {t: B, h: Num}
+  - {t: C, h: RCTL}
+  - {t: NP_+, h: RALT}
+  - {t: Enter, h: LSFT}
+  - {t: NP_1, h: LCTL}
+  - {t: NP_2, h: LALT}
+  - {t: NP_3, h: LGUI}
+  - .
+  - ','
+  - {t: D, h: LGUI}
+  - {t: E, h: LALT}
+  - {t: F, h: LCTL}
+  - {t: Pad Swap, h: RSFT}
+  - {t: ▽, type: trans}
   - {type: held}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
