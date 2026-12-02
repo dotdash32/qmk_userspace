@@ -31,8 +31,8 @@ layers:
   - {t: ',', h: LALT}
   - {t: ., h: LCTL}
   - {t: /, h: RSFT}
-  - ANY(SH OS)
-  - {t: S, h: Numpad}
+  - Swap Hands
+  - {t: OS LSft, h: Numpad}
   - {t: BSPC, h: Num}
   - {t: Nav, h: tap-toggle}
   - {t: SPC, h: Nav, s: _}
@@ -42,7 +42,7 @@ layers:
   - BSPC
   - DEL
   - ESC
-  - Ctl+SPC
+  - LCtl+ SPC
   - HOME
   - PGDN
   - PGUP
@@ -62,7 +62,7 @@ layers:
   - {t: X, h: LCTL}
   - {t: C, h: LALT}
   - {t: V, h: LGUI}
-  - Ctl+B
+  - LCtl+B
   - {t: SPC, s: _}
   - {t: '[', h: LGUI}
   - {t: ']', h: LALT}
@@ -107,7 +107,8 @@ layers:
   - {t: /, s: SEnt}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
-  - {t: ▽, type: trans}
+  - {t: BSPC, h: Num, type: held}
+  # - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
@@ -150,9 +151,9 @@ layers:
   - {t: ▽, type: trans}
   Numpad:
   - Lctl+Left
-  - BSPC
+  - Enter # TODO
   - E
-  - ESC
+  - OS RCtl # TODO
   - Lctl+Rght
   - /
   - '7'
@@ -296,36 +297,74 @@ layers:
   - {t: ▽, type: trans}
   - {t: ▽, type: trans}
   - {type: held}
+  Base Combos:
+  - Q
+  - W
+  - E
+  - R
+  - T
+  - Y
+  - U
+  - I
+  - O
+  - P
+  - {t: A, h: RALT}
+  - {t: S, h: RCTL}
+  - {t: D, h: Num}
+  - {t: F, h: LSFT}
+  - {t: G, h: LALT}
+  - {t: H, h: LALT}
+  - {t: J, h: RSFT}
+  - {t: K, h: Num}
+  - {t: L, h: RCTL}
+  - {t: '''', h: RALT}
+  - {t: Z, h: LSFT}
+  - {t: X, h: LCTL}
+  - {t: C, h: LALT}
+  - {t: V, h: LGUI}
+  - B
+  - N
+  - {t: M, h: LGUI}
+  - {t: ',', h: LALT}
+  - {t: ., h: LCTL}
+  - {t: /, h: RSFT}
+  - ANY(SH OS)
+  - {t: S, h: Numpad}
+  - {t: BSPC, h: Num}
+  - {t: Nav, h: tap-toggle}
+  - {t: SPC, h: Nav, s: _}
+  - {t: ESC, h: Fn}
 
 
 combos:
   # parens / brackets / minus (vertical neighbors)
-  - { tk: [U, J], k: {t: '(', s: '['}, l: [Base] }
-  - { tk: [I, K], k: {t: ')', s: ']'}, l: [Base] }
-  - { tk: [O, L], k: '-', l: [Base] }
-  - { tk: [J, M], k: '[', l: [Base] }
-  - { tk: [K, ','], k: ']', l: [Base] }
-  - { tk: [F, V], k: ']', l: [Base, Nav] }
-  - { tk: [D, C], k: '[', l: [Base, Nav] }
+  - { tk: [U, J],   k: {t: '(', s: '['}, l: [Base] }
+  - { tk: [I, K],   k: {t: ')', s: ']'}, l: [Base] }
+  - { tk: [O, L],   k: '-', l: [Base] }
+  - { tk: [J, M],   k: '[', l: [Base], s: 0.3 }
+  - { tk: [K, ','], k: ']', l: [Base], s: 0.3 }
+  - { tk: [F, V],   k: ']', l: [Base], s: 0.3 }
+  - { tk: [D, C],   k: '[', l: [Base], s: 0.3 }
   - { tk: ['-', '7'], k: '[', l: [Num] }
   - { tk: ['=', '8'], k: ']', l: [Num] }
-  # layer toggle (D+K on Base, 3+8 on Num)
-  - { tk: [D, K], k: Lwrd Num, l: [Base] }
   - { tk: ['3', '8'], k: TG Num, l: [Num] }
   # left-hand / punctuation
   - { tk: [W, {t: S, h: RCTL}], k: TAB, l: [Base] }
   - { tk: ['.', '/'], k: ENT, l: [Base] }
   - { tk: [',', '.'], k: TAB, l: [Base, Fn] }
   - { tk: [M, ','], k: '`', l: [Base] }
-  - { tk: [Z, X], k: "Ctl+`", l: [Base, Nav] }
-  # 4-key boot / 3-key one-shot Sys (offset so they don't overlap)
-  - { tk: [Q, W, E, T], k: BOOT, l: [Base], a: top, draw_separate: true}
-  - { tk: [Y, I, O, P], k: BOOT, l: [Base], a: top, draw_separate: true}
-  - { tk: [Q, E, T], k: OSL Sys, l: [Base], a: top, o: 0.6, draw_separate: true }
-  - { tk: [Y, I, P], k: OSL Sys, l: [Base], a: top, o: 0.6, draw_separate: true }
   # other vertical neighbors
   - { tk: [T, G], k: WBAK, l: [Base] }
   - { tk: [P, "'"], k: ';', l: [Base] }
   - { tk: [E, D], k: '=', l: [Base] }
   - { tk: [R, F], k: {t: ':', s: ';'}, l: [Base] }
 
+  ## more complicated combos on a different diagram
+  # 4-key boot / 3-key one-shot Sys (offset so they don't overlap)
+  - { tk: [Q, W, E, T], k: BOOT, l: [Base Combos], a: top}
+  - { tk: [Y, I, O, P], k: BOOT, l: [Base Combos], a: top}
+  - { tk: [Q, E, T], k: OSL Sys, l: [Base Combos], a: bottom, s: -0.3, o: -0.2}
+  - { tk: [Y, I, P], k: OSL Sys, l: [Base Combos], a: bottom, s: -0.3, o: -0.2}
+  # layer toggle (D+K on Base, 3+8 on Num)
+  - { tk: [D, K], k: Lwrd Num, l: [Base Combos], a: mid, o: -0.3 }
+  - { tk: [F, J], k: CW Togg,  l: [Base Combos], a: bottom, o: -0.0}
