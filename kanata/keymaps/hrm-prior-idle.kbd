@@ -1,0 +1,257 @@
+#|
+Infinity 60 keyboard config with opposite-hand home-row mods.
+Converted from QMK JSON keymap (hrm2 pattern).
+
+Key features:
+- Opposite-hand mods with a 50 ms prior-idle window
+- Home row mods (hrm2 pattern, rctl→cmd for Mac):
+    A(ralt), S(cmd), D(layer-num), F(lsft), G(lalt)
+    H(lalt), J(rsft), K(layer-num), L(cmd), ;(ralt)
+- Bottom row mods:
+    Z(lsft), X(cmd), C(lalt), V(cmd)
+    M(cmd), ,(lalt), .(cmd), /(rsft)
+- Bottom row chords: M+, → grave, ,+. → Tab, .+/ → Enter
+- Layer tap on D/K (num layer) and Space (vim-nav layer)
+- D+F chord / J+K chord: shift + num layer (for shifted numbers/symbols)
+- Multiple function layers for navigation, numbers, symbols, and media
+|#
+
+(defcfg
+  process-unmapped-keys yes
+  tap-hold-require-prior-idle 175
+  macos-dev-names-include (
+      "Apple Internal Keyboard / Trackpad"
+  )
+)
+
+(deflocalkeys-linux
+  copy  133
+  pste  135
+  cut   137
+)
+
+(platform (linux)
+  (defvar Cmod rctl cut cut copy copy pste pste)
+)
+
+(platform (macos)
+  (defvar Cmod rmet cut M-x copy M-c pste M-v)
+)
+
+(defvar
+  tap-time 250
+  hold-time 200
+)
+
+(defhands
+  (left
+    q w e r t
+    a s d f g
+    z x c v b
+  )
+  (right
+    y u i o p
+    h j k l ;
+    n m , . /
+  )
+)
+
+;; Override shift+space to produce underscore
+;; But exclude this behavior when ctrl, cmd, or alt are held
+(defoverridesv2
+  (lsft spc) (lsft -) (lctl rctl lmet rmet lalt ralt) ()
+  (rsft spc) (rsft -) (lctl rctl lmet rmet lalt ralt) ()
+)
+
+(defsrc
+       f1   f2   f3   f4   f5   f6   f7   f8   f9   f10  f11  f12
+  grv  1    2    3    4    5    6    7    8    9    0    -    =    bspc
+  tab  q    w    e    r    t    y    u    i    o    p    [    ]    \
+  caps a    s    d    f    g    h    j    k    l    ;    '    ret
+  lsft z    x    c    v    b    n    m    ,    .    /    rsft
+  lctl lalt lmet           spc            rmet ralt
+)
+
+;; Keep the original hold and tap-repress timings.
+;; Keys outside defhands can still be used with held modifiers, including Space.
+(deftemplate opposite-hand-mod (tap-action hold-action)
+  (tap-hold-opposite-hand $hold-time $tap-action $hold-action
+    (timeout hold)
+    (tap-repress-timeout $tap-time)
+    (unknown-hand hold)
+  )
+)
+
+(defalias
+  ;; compound/complicated chords
+  HdExp (tap-hold $tap-time $hold-time d (layer-while-held num))
+  HkExp (tap-hold $tap-time $hold-time k (layer-while-held num))
+  HfExp (t! opposite-hand-mod f lsft)
+  HjExp (t! opposite-hand-mod j rsft)
+)
+
+(defchords
+  num_toggle_pre 50
+  (d      ) @HdExp
+  (  f    ) @HfExp
+  (    j  ) @HjExp
+  (      k) @HkExp
+  (d f    ) (multi lsft (layer-while-held num))
+  (    j k) (multi rsft (layer-while-held num))
+  (d    k ) (layer-switch num)
+)
+
+(defchords
+  num_toggle_on 50
+  (3  ) 3
+  (  8) 8
+  (3 8) (layer-switch base) ;; return to base
+)
+
+;; Bottom-row shortcuts from users/dotdash/dotdash_combos.c
+(defchords
+  bottom_row 50
+  (m      ) @Hm
+  (  ,    ) @Hco
+  (    .  ) @Hdo
+  (      /) @Hsl
+  (m ,    ) grv
+  (  , .  ) tab
+  (    . /) ret
+)
+
+(defalias
+  CAP (caps-word 2000)
+
+  ;; Grave escape (Esc normally, grave when shifted)
+  gesc (tap-hold $tap-time $hold-time esc grv)
+
+  ;; Layer toggles and momentary
+  LsN (layer-while-held simple-nav)
+  Lmd (layer-while-held media)
+  LapN (layer-switch num)
+
+  ;; Left hand home row mods (hrm2, rctl→cmd)
+  HCl (tap-hold $tap-time $hold-time esc lctl)
+  Ha (t! opposite-hand-mod a ralt)
+  Hs (t! opposite-hand-mod s $Cmod)
+  HdC (chord num_toggle_pre d)
+  HfC (chord num_toggle_pre f)
+  Hg (t! opposite-hand-mod g lalt)
+
+  ;; Right hand home row mods (hrm2, rctl→cmd)
+  Hh  (t! opposite-hand-mod h lalt)
+  HjC  (chord num_toggle_pre j)
+  HkC  (chord num_toggle_pre k)
+  Hl  (t! opposite-hand-mod l $Cmod)
+  Hsc (t! opposite-hand-mod ; ralt)
+
+  ;; Bottom row mods (hrm2, always shift, ctrl, alt, gui)
+  Hz  (t! opposite-hand-mod z lsft)
+  Hx  (t! opposite-hand-mod x lctl)
+  Hc  (t! opposite-hand-mod c lalt)
+  Hv  (t! opposite-hand-mod v lmet)
+  Hm  (t! opposite-hand-mod m lmet)
+  Hco (t! opposite-hand-mod , lalt)
+  Hdo (t! opposite-hand-mod . rctl)
+  Hsl (t! opposite-hand-mod / rsft)
+  HmC  (chord bottom_row m)
+  HcoC (chord bottom_row ,)
+  HdoC (chord bottom_row .)
+  HslC (chord bottom_row /)
+
+  ;; Space as vim-nav layer tap-hold
+  ;; Note: shift+space -> underscore is handled by defoverridesv2
+  sNav (tap-hold $tap-time $hold-time spc (layer-while-held vim-nav))
+
+  ;; Number layer home row mods (hrm2, rctl→cmd)
+  HaN  (t! opposite-hand-mod 1 ralt)
+  HsN  (t! opposite-hand-mod 2 $Cmod)
+  ;; d is already layer-tap (num), acts as 3 on this layer
+  HdN (chord num_toggle_on 3)
+  HfN  (t! opposite-hand-mod 4 lsft)
+  HgN  (t! opposite-hand-mod 5 lalt)
+  HhN  (t! opposite-hand-mod 6 lalt)
+  HjN  (t! opposite-hand-mod 7 rsft)
+  ;; k is already layer-tap (num), acts as 8 on this layer
+  HkN  (chord num_toggle_on 8)
+  HlN  (t! opposite-hand-mod 9 $Cmod)
+  HscN (t! opposite-hand-mod 0 ralt)
+
+  ;; Number layer bottom row mods (hrm2, rctl→cmd)
+  code (macro S-ret 100 grv grv grv S-ret 100 $pste 50 S-ret grv grv grv)      ;; code-block paste
+  HzN  (t! opposite-hand-mod grv lsft)
+  HxN  (t! opposite-hand-mod @code lctl)
+  HcN  (t! opposite-hand-mod $copy lalt)
+  HvN  (t! opposite-hand-mod $pste lmet)
+  HmN  (t! opposite-hand-mod 0 lmet)
+  HcoN (t! opposite-hand-mod , lalt)
+  HdoN (t! opposite-hand-mod . lctl)
+  HslN (t! opposite-hand-mod ret rsft)
+
+  ;; Vim nav mods (hrm2, rctl→cmd)
+  HaV  (t! opposite-hand-mod a ralt)
+  HsV  (t! opposite-hand-mod s $Cmod)
+  HdV  (tap-hold              $tap-time $hold-time d                  (layer-while-held num))
+  HfV  (t! opposite-hand-mod f lsft)
+  HgV  (t! opposite-hand-mod tab lalt)
+  HzV  (t! opposite-hand-mod z lsft)
+  HxV  (t! opposite-hand-mod x lmet)
+  HcV  (t! opposite-hand-mod c lalt)
+  HvV  (t! opposite-hand-mod v lmet)
+
+  HhV  (t! opposite-hand-mod left lalt)
+  HjV  (t! opposite-hand-mod down rsft)
+  HkV  (tap-hold              $tap-time $hold-time up    (layer-while-held num))
+  HlV  (t! opposite-hand-mod right $Cmod)
+  HscV (t! opposite-hand-mod ' ralt)
+  HmV  (t! opposite-hand-mod spc lmet)
+  HcoV (t! opposite-hand-mod ] lalt)
+  HdoV (t! opposite-hand-mod . rctl)
+  HslV (t! opposite-hand-mod ret rsft)
+)
+
+(deflayer base
+        brdn  brup  mctl  sls   dtn   dnd   prev  pp    next  mute  vold  volu  ;; non-fn HW keys
+  grv   1     2     3     4     5     6     7     8     9     0     -     =     bspc
+  tab   q     w     e     r     t     y     u     i     o     p     [     ]     \
+  @HCl  @Ha   @Hs   @HdC  @HfC  @Hg   @Hh   @HjC  @HkC  @Hl   @Hsc  '     ret
+  lsft  @Hz   @Hx   @Hc   @Hv   b     n     @HmC  @HcoC @HdoC @HslC rsft
+  lctl  lalt  lmet              @sNav             rmet  @LsN
+)
+
+(deflayer simple-nav
+        _     _     _     _     _     _     _     _     _     _     _     _
+  _     f1    f2    f3    f4    f5    f6    f7    f8    f9    f10   f11   f12   _
+  _     _     _     _     _     _     _     _     pgup  home  up    end   del   _
+  _     _     _     _     _     _     _     _     pgdn  left  down  rght  ret
+  _     _     _     _     _     _     _     _     [     ]     _     _
+  _     _     _                 _                 _     _
+)
+
+(deflayer num
+        f1    f2    f3    f4    f5    f6    f7    f8    f9    f10   f11   f12
+  _     _     _     _     _     _     _     _     _     _     _     _     _     _
+  _     q     bspc  del   esc   lrld  _     -     =     \     grv   _     _     _
+  _     @HaN  @HsN  @HdN  @HfN  @HgN  @HhN  @HjN  @HkN  @HlN  @HscN @LapN _
+  _     @HzN  @HxN  @HcN  @HvN  @CAP  \     @HmN  @HcoN @HdoN @HslN _
+  _     _     _                 _                 _     _
+)
+
+(deflayer vim-nav
+        f13   f14   f15   f16   f17   f18   f19   f20   f21   f22   f23   f24
+  _     f1    f2    f3    f4    f5    f6    f7    f8    f9    f10   f11   f12   _
+  _     q     bspc  del   esc   C-spc home  pgdn  pgup  end   _     _     _     _
+  _     @HaV  @HsV  @HdV  @HfV  @HgV  @HhV  @HjV  @HkV  @HlV  @HscV ralt  _
+  _     @HzV  @HxV  @HcV  @HvV  C-b   [     @HmV  @HcoV @HdoV @HslV _
+  _     _     _                 _                 _     _
+)
+
+(deflayer media
+        _     _     _     _     _     _     _     _     _     _     _     _
+  _     _     _     _     _     _     _     _     _     _     _     _     _     _
+  _     _     pgdn  up    pgup  t     _     _     _     _     volu  _     _     _
+  _     _     left  down  rght  bck   _     _     _     _     vold  _     _
+  _     _     $cut  $copy $pste fwd   _     _     prev  next  pp    _
+  _     _     _                 _                 _     _
+)
