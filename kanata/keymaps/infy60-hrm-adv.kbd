@@ -10,6 +10,7 @@ Key features:
 - Bottom row mods:
     Z(lsft), X(cmd), C(lalt), V(cmd)
     M(cmd), ,(lalt), .(cmd), /(rsft)
+- Bottom row chords: M+, → grave, ,+. → Tab, .+/ → Enter
 - Layer tap on D/K (num layer) and Space (vim-nav layer)
 - D+F chord / J+K chord: shift + num layer (for shifted numbers/symbols)
 - Multiple function layers for navigation, numbers, symbols, and media
@@ -106,6 +107,18 @@ Key features:
   (3 8) (layer-switch base) ;; return to base
 )
 
+;; Bottom-row shortcuts from users/dotdash/dotdash_combos.c
+(defchords
+  bottom_row 50
+  (m      ) @Hm
+  (  ,    ) @Hco
+  (    .  ) @Hdo
+  (      /) @Hsl
+  (m ,    ) grv
+  (  , .  ) tab
+  (    . /) ret
+)
+
 (defalias
   CAP (caps-word 2000)
 
@@ -141,10 +154,14 @@ Key features:
   Hco (tap-hold-release-keys $tap-time $hold-time (multi , @tap) lalt  $right-hand-keys)
   Hdo (tap-hold-release-keys $tap-time $hold-time (multi . @tap) rctl  $right-hand-keys)
   Hsl (tap-hold-release-keys $tap-time $hold-time (multi / @tap) rsft  $right-hand-keys)
+  HmC  (chord bottom_row m)
+  HcoC (chord bottom_row ,)
+  HdoC (chord bottom_row .)
+  HslC (chord bottom_row /)
 
   ;; Space as vim-nav layer tap-hold
   ;; Note: shift+space -> underscore is handled by defoverridesv2
-  spcNav (tap-hold $tap-time $hold-time spc (layer-while-held vim-nav))
+  sNav (tap-hold $tap-time $hold-time spc (layer-while-held vim-nav))
 
   ;; Number layer home row mods (hrm2, rctl→cmd)
   HaN  (tap-hold-release-keys $tap-time $hold-time 1    ralt  $left-hand-keys)
@@ -193,55 +210,55 @@ Key features:
 )
 
 (deflayer base
-  brdn  brup mctl sls  dtn  dnd  prev pp   next mute vold volu ;; non-fn HW keys
-  grv   1    2    3    4    5    6    7    8    9    0    -    =    bspc
-  tab   q    w    e    r    t    y    u    i    o    p    [    ]    \
-  @HCl  @Ha  @Hs  @HdC @HfC @Hg  @Hh  @HjC @HkC @Hl  @Hsc '    ret
-  lsft  @Hz  @Hx  @Hc  @Hv  b    n    @Hm  @Hco @Hdo @Hsl rsft
-  lctl  lalt lmet           @spcNav        rmet @LsN
+        brdn  brup  mctl  sls   dtn   dnd   prev  pp    next  mute  vold  volu  ;; non-fn HW keys
+  grv   1     2     3     4     5     6     7     8     9     0     -     =     bspc
+  tab   q     w     e     r     t     y     u     i     o     p     [     ]     \
+  @HCl  @Ha   @Hs   @HdC  @HfC  @Hg   @Hh   @HjC  @HkC  @Hl   @Hsc  '     ret
+  lsft  @Hz   @Hx   @Hc   @Hv   b     n     @HmC  @HcoC @HdoC @HslC rsft
+  lctl  lalt  lmet              @sNav             rmet  @LsN
 )
 
 (deflayer nomods
-        _    _    _    _    _    _    _    _    _    _    _    _
-  grv   1    2    3    4    5    6    7    8    9    0    -    =    bspc
-  tab   q    w    e    r    t    y    u    i    o    p    [    ]    \
-  lctl  a    s    d    f    g    h    j    k    l    ;    '    ret
-  lsft  z    x    c    v    b    n    m    ,    .    /    rsft
-  lctl  lalt lmet           spc            rmet  _
+        _     _     _     _     _     _     _     _     _     _     _     _
+  grv   1     2     3     4     5     6     7     8     9     0     -     =     bspc
+  tab   q     w     e     r     t     y     u     i     o     p     [     ]     \
+  lctl  a     s     d     f     g     h     j     k     l     ;     '     ret
+  lsft  z     x     c     v     b     n     m     ,     .     /     rsft
+  lctl  lalt  lmet              spc               rmet  _
 )
 
 (deflayer simple-nav
-       _    _    _    _    _    _    _    _    _    _    _    _
-  _    f1   f2   f3   f4   f5   f6   f7   f8   f9   f10  f11  f12  _
-  _    _    _    _    _    _    _    _    pgup home up   end  del  _
-  _    _    _    _    _    _    _    _    pgdn left down rght ret
-  _    _    _    _    _    _    _    _    [    ]    _    _
-  _    _    _              _              _    _
+        _     _     _     _     _     _     _     _     _     _     _     _
+  _     f1    f2    f3    f4    f5    f6    f7    f8    f9    f10   f11   f12   _
+  _     _     _     _     _     _     _     _     pgup  home  up    end   del   _
+  _     _     _     _     _     _     _     _     pgdn  left  down  rght  ret
+  _     _     _     _     _     _     _     _     [     ]     _     _
+  _     _     _                 _                 _     _
 )
 
 (deflayer num
-       f1   f2   f3   f4   f5   f6   f7   f8   f9    f10   f11   f12
-  _    _    _    _    _    _    _    _    _     _     _     _     _    _
-  _    q    bspc del  esc  lrld _    -    =     \     grv   _     _    _
-  _    @HaN @HsN @HdN @HfN @HgN @HhN @HjN @HkN  @HlN  @HscN @LapN _
-  _    @HzN @HxN @HcN @HvN @CAP \    @HmN @HcoN @HdoN @HslN _
-  _    _    _              _              _     _
+        f1    f2    f3    f4    f5    f6    f7    f8    f9    f10   f11   f12
+  _     _     _     _     _     _     _     _     _     _     _     _     _     _
+  _     q     bspc  del   esc   lrld  _     -     =     \     grv   _     _     _
+  _     @HaN  @HsN  @HdN  @HfN  @HgN  @HhN  @HjN  @HkN  @HlN  @HscN @LapN _
+  _     @HzN  @HxN  @HcN  @HvN  @CAP  \     @HmN  @HcoN @HdoN @HslN _
+  _     _     _                 _                 _     _
 )
 
 (deflayer vim-nav
-       f13  f14  f15  f16  f17  f18  f19  f20  f21   f22   f23   f24
-  _    f1   f2   f3   f4   f5   f6   f7   f8    f9   f10  f11  f12  _
-  _    q    bspc del  esc  C-spc home pgdn pgup  end   _     _    _    _
-  _    @HaV @HsV @HdV @HfV @HgV @HhV @HjV @HkV  @HlV  @HscV ralt _
-  _    @HzV @HxV @HcV @HvV C-b  [    @HmV @HcoV @HdoV @HslV _
-  _    _    _              _              _     _
+        f13   f14   f15   f16   f17   f18   f19   f20   f21   f22   f23   f24
+  _     f1    f2    f3    f4    f5    f6    f7    f8    f9    f10   f11   f12   _
+  _     q     bspc  del   esc   C-spc home  pgdn  pgup  end   _     _     _     _
+  _     @HaV  @HsV  @HdV  @HfV  @HgV  @HhV  @HjV  @HkV  @HlV  @HscV ralt  _
+  _     @HzV  @HxV  @HcV  @HvV  C-b   [     @HmV  @HcoV @HdoV @HslV _
+  _     _     _                 _                 _     _
 )
 
 (deflayer media
-       _    _    _    _    _    _    _    _    _    _    _    _
-  _    _    _    _     _    _    _    _    _    _    _    _    _    _
-  _    _    pgdn up    pgup t    _    _    _    _    volu _    _    _
-  _    _    left down  rght bck  _    _    _    _    vold _    _
-  _    _    cut  copy  pste fwd  _    _    prev next pp   _
-  _    _    _              _              _    _
+        _     _     _     _     _     _     _     _     _     _     _     _
+  _     _     _     _     _     _     _     _     _     _     _     _     _     _
+  _     _     pgdn  up    pgup  t     _     _     _     _     volu  _     _     _
+  _     _     left  down  rght  bck   _     _     _     _     vold  _     _
+  _     _     cut   copy  pste  fwd   _     _     prev  next  pp    _
+  _     _     _                 _                 _     _
 )
