@@ -178,8 +178,9 @@ Key features:
   HscN (tap-hold-release-keys $tap-time $hold-time 0     ralt $right-hand-keys)
 
   ;; Number layer bottom row mods (hrm2, rctl→cmd)
+  code (macro S-ret 100 grv grv grv S-ret 100 $pste 50 S-ret grv grv grv)      ;; code-block paste
   HzN  (tap-hold-release-keys $tap-time $hold-time grv   lsft $left-hand-keys)
-  HxN  (tap-hold-release-keys $tap-time $hold-time $cut  lctl $left-hand-keys)
+  HxN  (tap-hold-release-keys $tap-time $hold-time @code lctl $left-hand-keys)
   HcN  (tap-hold-release-keys $tap-time $hold-time $copy lalt $left-hand-keys)
   HvN  (tap-hold-release-keys $tap-time $hold-time $pste lmet $left-hand-keys)
   HmN  (tap-hold-release-keys $tap-time $hold-time 0     lmet $right-hand-keys)
