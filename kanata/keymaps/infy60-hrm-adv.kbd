@@ -24,18 +24,18 @@ Key features:
   )
 )
 
-(deflocalkeys-macos
+(deflocalkeys-linux
   copy  133
-  pste 135
+  pste  135
   cut   137
 )
 
 (platform (linux)
-  (defvar Cmod rctl)
+  (defvar Cmod rctl cut cut copy copy pste pste)
 )
 
 (platform (macos)
-  (defvar Cmod rmet)
+  (defvar Cmod rmet cut M-x copy M-c pste M-v)
 )
 
 (defvar
@@ -179,9 +179,9 @@ Key features:
 
   ;; Number layer bottom row mods (hrm2, rctl→cmd)
   HzN  (tap-hold-release-keys $tap-time $hold-time grv   lsft $left-hand-keys)
-  HxN  (tap-hold-release-keys $tap-time $hold-time cut   lctl $left-hand-keys)
-  HcN  (tap-hold-release-keys $tap-time $hold-time copy  lalt $left-hand-keys)
-  HvN  (tap-hold-release-keys $tap-time $hold-time pste  lmet $left-hand-keys)
+  HxN  (tap-hold-release-keys $tap-time $hold-time $cut  lctl $left-hand-keys)
+  HcN  (tap-hold-release-keys $tap-time $hold-time $copy lalt $left-hand-keys)
+  HvN  (tap-hold-release-keys $tap-time $hold-time $pste lmet $left-hand-keys)
   HmN  (tap-hold-release-keys $tap-time $hold-time 0     lmet $right-hand-keys)
   HcoN (tap-hold-release-keys $tap-time $hold-time ,     lalt $right-hand-keys)
   HdoN (tap-hold-release-keys $tap-time $hold-time .     lctl $right-hand-keys)
@@ -259,6 +259,6 @@ Key features:
   _     _     _     _     _     _     _     _     _     _     _     _     _     _
   _     _     pgdn  up    pgup  t     _     _     _     _     volu  _     _     _
   _     _     left  down  rght  bck   _     _     _     _     vold  _     _
-  _     _     cut   copy  pste  fwd   _     _     prev  next  pp    _
+  _     _     $cut  $copy $pste fwd   _     _     prev  next  pp    _
   _     _     _                 _                 _     _
 )
