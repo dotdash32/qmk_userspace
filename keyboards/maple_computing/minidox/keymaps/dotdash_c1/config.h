@@ -6,7 +6,7 @@
 #define TAPPING_TERM 175
 #define PERMISSIVE_HOLD
 #define FLOW_TAP_TERM 150 // aka require-prior-idle-ms
-#define FLOW_TAP_TERM_FAST 125 // for faster taps
+#define FLOW_TAP_TERM_FAST 115 // for faster taps
 #define CHORDAL_HOLD
 
 /* Mousekey: kinetic speed with sniper/accel via MS_ACL0/MS_ACL2 */

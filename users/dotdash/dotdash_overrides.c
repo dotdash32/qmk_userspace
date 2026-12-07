@@ -128,7 +128,7 @@ uint16_t get_flow_tap_term(uint16_t keycode, keyrecord_t *record, uint16_t prev_
             is_shift_mt = true;
             term = FLOW_TAP_TERM_FAST;
             break;
-        case LT(_NAV, KC_SPC):
+        case DD_RTB_PRIM:
             term = FLOW_TAP_TERM_FAST;
             break;
         default:
@@ -136,8 +136,11 @@ uint16_t get_flow_tap_term(uint16_t keycode, keyrecord_t *record, uint16_t prev_
             break;
     }
 
-    if (is_shift_mt && prev_keycode == LT(_NAV, KC_SPC)) {
+    if (is_shift_mt && prev_keycode == DD_RTB_PRIM) {
         return 0;
+    }
+    if (prev_keycode == DD_RTB_PRIM) {
+        return 0; // exit early
     }
     return term;
 }
