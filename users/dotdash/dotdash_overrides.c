@@ -1,6 +1,14 @@
 #include "dotdash.h"
 #include "print.h"
 
+static void paste_clipboard(void) {
+    if (keymap_config.swap_rctl_rgui) {
+        tap_code16(RGUI(KC_V));
+    } else {
+        tap_code(KC_PSTE);
+    }
+}
+
 bool remember_last_key_user(uint16_t keycode, keyrecord_t *record, uint8_t *remembered_mods) {
     switch (keycode) {
         case LALT_T(KC_R):
@@ -26,12 +34,25 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
                 return false;
             }
             return true;
+        case LGUI_T(KC_PSTE):
+            if (!record->tap.count) {
+                return true;
+            }
+            // Fall through to handle a tap as paste.
+        case KC_PSTE:
+            if (!keymap_config.swap_rctl_rgui) {
+                return true;
+            }
+            if (record->event.pressed) {
+                paste_clipboard();
+            }
+            return false;
         case DD_CODEBLK:
         case LCTL_T(DD_CODEBLK):
             if (record->event.pressed) {
                 SEND_STRING(SS_LSFT(SS_TAP(X_ENT)) SS_DELAY(100));
                 SEND_STRING("```" SS_LSFT(SS_TAP(X_ENT)) SS_DELAY(100));
-                tap_code(KC_PSTE);
+                paste_clipboard();
                 SEND_STRING(SS_DELAY(50) SS_LSFT(SS_TAP(X_ENT)) "```");
             }
             return false;
