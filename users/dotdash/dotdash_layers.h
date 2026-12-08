@@ -30,8 +30,8 @@
 #define DD_SLSH  RSFT_T(KC_SLSH)
 
 // individual thumb keys
-#define DD_LTB_INN0 SH_OS
-#define DD_LTB_PRIM LT(_NUMPAD, KC_S)
+#define DD_LTB_INN0 SH_T(KC_NO) // Leave the one-shot modifier for the next keypress.
+#define DD_LTB_PRIM LT(_NUMPAD, KC_NO)
 #define DD_LTB_SECD LT(_NUM, KC_BSPC)
 #define DD_LTB_OUT0 KC_LGUI
 #define DD_RTB_OUT0 KC_LCTL

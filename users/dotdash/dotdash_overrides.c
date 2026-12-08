@@ -11,7 +11,16 @@ bool remember_last_key_user(uint16_t keycode, keyrecord_t *record, uint8_t *reme
 
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
     switch (keycode) {
-        case LT(_NUMPAD, KC_S):
+        case DD_LTB_INN0:
+            if (record->tap.count && record->event.pressed) {
+                uint16_t modifier = keycode_config(KC_RCTL);  // handle ctl/cmd swap
+                if (IS_MODIFIER_KEYCODE(modifier)) {
+                    set_oneshot_mods(MOD_BIT(modifier));
+                }
+            }
+            // Let QMK handle both edges to restore the swap state.
+            return true;
+        case DD_LTB_PRIM:
             if (record->tap.count && record->event.pressed) {
                 set_oneshot_mods(MOD_BIT(KC_LSFT));
                 return false;
@@ -93,8 +102,8 @@ uint16_t get_flow_tap_term(uint16_t keycode, keyrecord_t *record, uint16_t prev_
     bool is_shift_mt = false;
     uint16_t term;
     switch (keycode) {
-        case LSFT_T(KC_F):
-        case RSFT_T(KC_J):
+        case DD_F:
+        case DD_J:
             is_shift_mt = true;
             term = FLOW_TAP_TERM_FAST;
             break;
