@@ -10,10 +10,13 @@ Lives in qmk_userspace but runs qmk commands inside qmk_firmware.
 
 import enum
 import json
+import os
+import shlex
 import subprocess
 import sys
 from difflib import SequenceMatcher
 from pathlib import Path
+from typing import Optional
 
 USERSPACE_ROOT = Path(__file__).resolve().parent.parent
 QMK_FIRMWARE = USERSPACE_ROOT.parent / "qmk_firmware"
@@ -152,13 +155,14 @@ def pick_action():
     return action
 
 
-def run_qmk_cmd(action: Action, keyboard: str, keymap: str, parallel: int) -> int:
+def run_qmk_cmd(action: Action, keyboard: str, keymap: str, parallel: Optional[int]) -> int:
     cmd = ["qmk", action.value, "-kb", keyboard, "-km", keymap]
-    if (parallel is not None):
-        cmd += ["-j", parallel]
-    print(f"\n> {' '.join(cmd)}")
-    print(f"  (cwd: {QMK_FIRMWARE})\n")
-    return subprocess.run(cmd, cwd=QMK_FIRMWARE).returncode
+    if parallel is not None:
+        cmd += ["-j", str(parallel)]
+    env = {**os.environ, "QMK_USERSPACE": str(USERSPACE_ROOT)}
+    print(f"\n> QMK_USERSPACE={shlex.quote(env['QMK_USERSPACE'])} {shlex.join(cmd)}")
+    print(f"  (cwd: {QMK_FIRMWARE})\n", flush=True)
+    return subprocess.run(cmd, cwd=QMK_FIRMWARE, env=env).returncode
 
 
 def run_jsonc(action: Action, keyboard: str, keymap: str):
@@ -191,7 +195,7 @@ def main():
         help="Action to perform (skip action picker)",
     )
     parser.add_argument(
-        "-j", "--parallel", nargs="?", const="0",
+        "-j", "--parallel", nargs="?", type=int, const=0,
         help="Set number of parallel make jobs, 0 means unlimited"
     )
     args = parser.parse_args()
