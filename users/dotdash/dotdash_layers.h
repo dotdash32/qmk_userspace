@@ -2,6 +2,7 @@
 
 // useful contractions
 #define LNX_LCK LGUI(KC_L)
+#define MAC_LCK LCG(KC_Q)
 
 // ============================================================
 // Layer 0 - Base (QWERTY + home row mods)
@@ -110,7 +111,7 @@
 #define DD_L3_TOP_R  KC_NO, KC_NO, KC_NO, KC_VOLU, LNX_LCK
 
 #define DD_L3_HRM_L  KC_NO, KC_NO, KC_NO, KC_NO, KC_NO
-#define DD_L3_HRM_R  KC_NO, KC_NO, KC_MUTE, KC_VOLD, KC_NO
+#define DD_L3_HRM_R  KC_NO, KC_NO, KC_MUTE, KC_VOLD, MAC_LCK
 
 #define DD_L3_BOT_L  KC_NO, KC_NO, KC_NO, KC_NO, KC_NO
 #define DD_L3_BOT_R  KC_NO, KC_NO, KC_MPRV, KC_MNXT, KC_MPLY
