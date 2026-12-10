@@ -1,0 +1,445 @@
+layout: {qmk_info_json: kanata/viz/macbook_ansi.json, layout_name: LAYOUT_macbook_ansi}
+draw_config:
+  footer_text: 'Kanata: hrm-prior-idle.kbd (Apple Internal Keyboard)'
+layers:
+  Base:
+  # Row 0: Function row (Esc & Touch ID are unmapped hardware keys)
+  - {t: ESC, type: unmapped}
+  - BRDN
+  - BRUP
+  - MCTL
+  - SLS
+  - DTN
+  - DND
+  - PREV
+  - PP
+  - NEXT
+  - MUTE
+  - VOLD
+  - VOLU
+  - {t: PWR, type: unmapped}
+  # Row 1: Number row
+  - '`'
+  - '1'
+  - '2'
+  - '3'
+  - '4'
+  - '5'
+  - '6'
+  - '7'
+  - '8'
+  - '9'
+  - '0'
+  - '-'
+  - '='
+  - BSPC
+  # Row 2: Top alpha row
+  - TAB
+  - Q
+  - W
+  - E
+  - R
+  - T
+  - Y
+  - U
+  - I
+  - O
+  - P
+  - '['
+  - ']'
+  - \
+  # Row 3: Home row (Caps -> ESC/LCTL, HRM2 with macOS RCMD)
+  - {t: ESC, h: LCTL}
+  - {t: A, h: RALT}
+  - {t: S, h: RCMD}
+  - {t: D, h: Num}
+  - {t: F, h: LSFT}
+  - {t: G, h: LALT}
+  - {t: H, h: LALT}
+  - {t: J, h: RSFT}
+  - {t: K, h: Num}
+  - {t: L, h: RCMD}
+  - {t: ';', h: RALT}
+  - ''''
+  - RET
+  # Row 4: Bottom alpha row (HRM2 bottom row mods)
+  - LSFT
+  - {t: Z, h: LSFT}
+  - {t: X, h: LCTL}
+  - {t: C, h: LALT}
+  - {t: V, h: LCMD}
+  - B
+  - N
+  - {t: M, h: LCMD}
+  - {t: ',', h: LALT}
+  - {t: '.', h: RCTL}
+  - {t: /, h: RSFT}
+  - RSFT
+  # Row 5: Bottom row (fn & arrows are unmapped hardware keys)
+  - {t: fn, type: unmapped}
+  - LCTL
+  - LALT
+  - LCMD
+  - {t: SPC, h: Vim Nav, s: _}
+  - RCMD
+  - Simple Nav
+  - {t: '◀', type: unmapped}
+  - {t: '▲', type: unmapped}
+  - {t: '▼', type: unmapped}
+  - {t: '▶', type: unmapped}
+
+  Vim Nav:
+  # Row 0: Function row (F13-F24)
+  - {t: ▽, type: trans}
+  - F13
+  - F14
+  - F15
+  - F16
+  - F17
+  - F18
+  - F19
+  - F20
+  - F21
+  - F22
+  - F23
+  - F24
+  - {t: ▽, type: trans}
+  # Row 1: Number row (F1-F12)
+  - {t: ▽, type: trans}
+  - F1
+  - F2
+  - F3
+  - F4
+  - F5
+  - F6
+  - F7
+  - F8
+  - F9
+  - F10
+  - F11
+  - F12
+  - {t: ▽, type: trans}
+  # Row 2: Top alpha row
+  - {t: ▽, type: trans}
+  - Q
+  - BSPC
+  - DEL
+  - ESC
+  - LCtl+ SPC
+  - HOME
+  - PGDN
+  - PGUP
+  - END
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  # Row 3: Home row
+  - {t: ▽, type: trans}
+  - {t: A, h: RALT}
+  - {t: S, h: RCMD}
+  - {t: D, h: Num}
+  - {t: F, h: LSFT}
+  - {t: TAB, h: LALT}
+  - {t: LEFT, h: LALT}
+  - {t: DOWN, h: RSFT}
+  - {t: UP, h: Num}
+  - {t: RGHT, h: RCMD}
+  - {t: '''', h: RALT}
+  - RALT
+  - {t: ▽, type: trans}
+  # Row 4: Bottom alpha row
+  - {t: ▽, type: trans}
+  - {t: Z, h: LSFT}
+  - {t: X, h: LCMD}
+  - {t: C, h: LALT}
+  - {t: V, h: LCMD}
+  - LCtl+B
+  - '['
+  - {t: SPC, h: LCMD}
+  - {t: ']', h: LALT}
+  - {t: '.', h: RCTL}
+  - {t: RET, h: RSFT}
+  - {t: ▽, type: trans}
+  # Row 5: Bottom row
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {type: held}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+
+  Num:
+  # Row 0: Function row (F1-F12)
+  - {t: ▽, type: trans}
+  - F1
+  - F2
+  - F3
+  - F4
+  - F5
+  - F6
+  - F7
+  - F8
+  - F9
+  - F10
+  - F11
+  - F12
+  - {t: ▽, type: trans}
+  # Row 1: Number row
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  # Row 2: Top alpha row
+  - {t: ▽, type: trans}
+  - Q
+  - BSPC
+  - DEL
+  - ESC
+  - LRLD
+  - {t: ▽, type: trans}
+  - '-'
+  - '='
+  - \
+  - '`'
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  # Row 3: Home row
+  - {t: ▽, type: trans}
+  - {t: '1', h: RALT}
+  - {t: '2', h: RCMD}
+  - {t: '3', h: Num, type: held}
+  - {t: '4', h: LSFT}
+  - {t: '5', h: LALT}
+  - {t: '6', h: LALT}
+  - {t: '7', h: RSFT}
+  - {t: '8', h: Num, type: held}
+  - {t: '9', h: RCMD}
+  - {t: '0', h: RALT}
+  - Lock Num
+  - {t: ▽, type: trans}
+  # Row 4: Bottom alpha row
+  - {t: ▽, type: trans}
+  - {t: '`', h: LSFT}
+  - {t: CodeBlk, h: LCTL}
+  - {t: COPY, h: LALT}
+  - {t: PSTE, h: LCMD}
+  - CW TOGG
+  - \
+  - {t: '0', h: LCMD}
+  - {t: ',', h: LALT}
+  - {t: '.', h: LCTL}
+  - {t: RET, h: RSFT}
+  - {t: ▽, type: trans}
+  # Row 5: Bottom row
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+
+  Simple Nav:
+  # Row 0: Function row
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  # Row 1: Number row (F1-F12)
+  - {t: ▽, type: trans}
+  - F1
+  - F2
+  - F3
+  - F4
+  - F5
+  - F6
+  - F7
+  - F8
+  - F9
+  - F10
+  - F11
+  - F12
+  - {t: ▽, type: trans}
+  # Row 2: Top alpha row
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - PGUP
+  - HOME
+  - UP
+  - END
+  - DEL
+  - {t: ▽, type: trans}
+  # Row 3: Home row
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - PGDN
+  - LEFT
+  - DOWN
+  - RGHT
+  - RET
+  # Row 4: Bottom alpha row
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - '['
+  - ']'
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  # Row 5: Bottom row
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {type: held}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+
+  Media:
+  # Row 0: Function row
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  # Row 1: Number row
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  # Row 2: Top alpha row
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - PGDN
+  - UP
+  - PGUP
+  - T
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - VOLU
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  # Row 3: Home row
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - LEFT
+  - DOWN
+  - RGHT
+  - BCK
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - VOLD
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  # Row 4: Bottom alpha row
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - CUT
+  - COPY
+  - PSTE
+  - FWD
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - PREV
+  - NEXT
+  - PP
+  - {t: ▽, type: trans}
+  # Row 5: Bottom row
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+  - {t: ▽, type: trans}
+
+combos:
+  # Home-row num chords (num_toggle_pre)
+  - {tk: [D, F], k: Sft Num, l: [Base]}
+  - {tk: [J, K], k: Sft Num, l: [Base]}
+  - {tk: [D, K], k: TG Num, l: [Base], a: top, o: 0.0}
+  # Return from Num to Base (num_toggle_on)
+  - {tk: ['3', '8'], k: Base, l: [Num], a: top, o: 0.0}
+  # Bottom-row chords (bottom_row)
+  - {tk: [M, ','], k: '`', l: [Base]}
+  - {tk: [',', '.'], k: TAB, l: [Base]}
+  - {tk: ['.', /], k: RET, l: [Base]}
