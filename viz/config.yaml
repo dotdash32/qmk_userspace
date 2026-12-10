@@ -28,9 +28,16 @@ draw_config:
     rel_h: 12
     rx: 4
     ry: 4
-  svg_extra_style: ''
+  svg_extra_style: |
+    rect.unmapped {
+      fill: #eceff2;
+      stroke: #d5d8dc;
+    }
+    text.unmapped {
+      fill: #7b8188;
+    }
   footer_text: ''
-  shrink_wide_legends: 7
+  shrink_wide_legends: 6
   style_layer_activators: true
   glyph_tap_size: 14
   glyph_hold_size: 12

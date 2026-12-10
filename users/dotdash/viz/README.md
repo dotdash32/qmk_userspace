@@ -7,7 +7,7 @@ on the `dotdash.h` and `dotash_layers.h` files, and represent the main alphanume
 
 ```bash
 cd qmk_userspace
-keymap -c users/dotdash/viz/config.yaml draw users/dotdash/viz/keymap_3x5_3.yaml \
+keymap -c viz/config.yaml draw users/dotdash/viz/keymap_3x5_3.yaml \
     > users/dotdash/viz/keymap_3x5_3.svg
  
 ```
