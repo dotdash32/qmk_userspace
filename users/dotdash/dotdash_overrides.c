@@ -47,6 +47,12 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
                 paste_clipboard();
             }
             return false;
+        case SH_T(OS_RCTL):
+            if (record->tap.count && record->event.pressed) {
+                set_oneshot_mods(MOD_BIT(KC_RCTL));
+                return false;
+            }
+            return true;
         case DD_CODEBLK:
         case LCTL_T(DD_CODEBLK):
             if (record->event.pressed) {
