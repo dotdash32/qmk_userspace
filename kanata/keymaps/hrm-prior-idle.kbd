@@ -98,6 +98,7 @@ Key features:
   (      k) @HkExp
   (d f    ) (multi lsft (layer-while-held num))
   (    j k) (multi rsft (layer-while-held num))
+  (  f j  ) @CAP
   (d    k ) (layer-switch num)
 )
 
@@ -122,9 +123,6 @@ Key features:
 
 (defalias
   CAP (caps-word 2000)
-
-  ;; Grave escape (Esc normally, grave when shifted)
-  gesc (tap-hold $tap-time $hold-time esc grv)
 
   ;; Layer toggles and momentary
   LsN (layer-while-held simple-nav)
