@@ -54,7 +54,7 @@ def short_keyboard(keyboard):
     parts = keyboard.split("/")
     if len(parts) < 2:
         return keyboard
-    if parts[0] == "handwired":
+    if parts[0] == "handwired" and len(parts) <= 3:
         return parts[-1]
     return parts[-2]
 
