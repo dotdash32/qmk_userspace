@@ -3,7 +3,8 @@ Infinity 60 keyboard config with opposite-hand home-row mods.
 Converted from QMK JSON keymap (hrm2 pattern).
 
 Key features:
-- Opposite-hand mods with a 50 ms prior-idle window
+- Opposite-hand mods with prior-idle detection
+- A/S/G/H/L/; and bottom-row mods wait for the other key to release before activating a hold early
 - Home row mods (hrm2 pattern, rctl→cmd for Mac):
     A(ralt), S(cmd), D(layer-num), F(lsft), G(lalt)
     H(lalt), J(rsft), K(layer-num), L(cmd), ;(ralt)
@@ -41,6 +42,7 @@ Key features:
 (defvar
   tap-time 250
   hold-time 200
+  hold-SHFT 150
 )
 
 (defhands
@@ -76,6 +78,14 @@ Key features:
 ;; Keys outside defhands can still be used with held modifiers, including Space.
 (deftemplate opposite-hand-mod (tap-action hold-action)
   (tap-hold-opposite-hand $hold-time $tap-action $hold-action
+    (timeout hold)
+    (tap-repress-timeout $tap-time)
+    (unknown-hand hold)
+  )
+)
+
+(deftemplate opposite-hand-release-mod (tap-action hold-action)
+  (tap-hold-opposite-hand-release $hold-time $tap-action $hold-action
     (timeout hold)
     (tap-repress-timeout $tap-time)
     (unknown-hand hold)
@@ -131,28 +141,28 @@ Key features:
 
   ;; Left hand home row mods (hrm2, rctl→cmd)
   HCl (tap-hold $tap-time $hold-time esc lctl)
-  Ha (t! opposite-hand-mod a ralt)
-  Hs (t! opposite-hand-mod s $Cmod)
+  Ha (t! opposite-hand-release-mod a ralt)
+  Hs (t! opposite-hand-release-mod s $Cmod)
   HdC (chord num_toggle_pre d)
   HfC (chord num_toggle_pre f)
-  Hg (t! opposite-hand-mod g lalt)
+  Hg (t! opposite-hand-release-mod g lalt)
 
   ;; Right hand home row mods (hrm2, rctl→cmd)
-  Hh  (t! opposite-hand-mod h lalt)
+  Hh  (t! opposite-hand-release-mod h lalt)
   HjC  (chord num_toggle_pre j)
   HkC  (chord num_toggle_pre k)
-  Hl  (t! opposite-hand-mod l $Cmod)
-  Hsc (t! opposite-hand-mod ; ralt)
+  Hl  (t! opposite-hand-release-mod l $Cmod)
+  Hsc (t! opposite-hand-release-mod ; ralt)
 
   ;; Bottom row mods (hrm2, always shift, ctrl, alt, gui)
-  Hz  (t! opposite-hand-mod z lsft)
-  Hx  (t! opposite-hand-mod x lctl)
-  Hc  (t! opposite-hand-mod c lalt)
-  Hv  (t! opposite-hand-mod v lmet)
-  Hm  (t! opposite-hand-mod m lmet)
-  Hco (t! opposite-hand-mod , lalt)
-  Hdo (t! opposite-hand-mod . rctl)
-  Hsl (t! opposite-hand-mod / rsft)
+  Hz  (t! opposite-hand-release-mod z lsft)
+  Hx  (t! opposite-hand-release-mod x lctl)
+  Hc  (t! opposite-hand-release-mod c lalt)
+  Hv  (t! opposite-hand-release-mod v lmet)
+  Hm  (t! opposite-hand-release-mod m lmet)
+  Hco (t! opposite-hand-release-mod , lalt)
+  Hdo (t! opposite-hand-release-mod . rctl)
+  Hsl (t! opposite-hand-release-mod / rsft)
   HmC  (chord bottom_row m)
   HcoC (chord bottom_row ,)
   HdoC (chord bottom_row .)
@@ -163,50 +173,50 @@ Key features:
   sNav (tap-hold $tap-time $hold-time spc (layer-while-held vim-nav))
 
   ;; Number layer home row mods (hrm2, rctl→cmd)
-  HaN  (t! opposite-hand-mod 1 ralt)
-  HsN  (t! opposite-hand-mod 2 $Cmod)
+  HaN  (t! opposite-hand-release-mod 1 ralt)
+  HsN  (t! opposite-hand-release-mod 2 $Cmod)
   ;; d is already layer-tap (num), acts as 3 on this layer
   HdN (chord num_toggle_on 3)
   HfN  (t! opposite-hand-mod 4 lsft)
-  HgN  (t! opposite-hand-mod 5 lalt)
-  HhN  (t! opposite-hand-mod 6 lalt)
+  HgN  (t! opposite-hand-release-mod 5 lalt)
+  HhN  (t! opposite-hand-release-mod 6 lalt)
   HjN  (t! opposite-hand-mod 7 rsft)
   ;; k is already layer-tap (num), acts as 8 on this layer
   HkN  (chord num_toggle_on 8)
-  HlN  (t! opposite-hand-mod 9 $Cmod)
-  HscN (t! opposite-hand-mod 0 ralt)
+  HlN  (t! opposite-hand-release-mod 9 $Cmod)
+  HscN (t! opposite-hand-release-mod 0 ralt)
 
   ;; Number layer bottom row mods (hrm2, rctl→cmd)
   code (macro S-ret 100 grv grv grv S-ret 100 $pste 50 S-ret grv grv grv)      ;; code-block paste
-  HzN  (t! opposite-hand-mod grv lsft)
-  HxN  (t! opposite-hand-mod @code lctl)
-  HcN  (t! opposite-hand-mod $copy lalt)
-  HvN  (t! opposite-hand-mod $pste lmet)
-  HmN  (t! opposite-hand-mod 0 lmet)
-  HcoN (t! opposite-hand-mod , lalt)
-  HdoN (t! opposite-hand-mod . lctl)
-  HslN (t! opposite-hand-mod ret rsft)
+  HzN  (t! opposite-hand-release-mod grv lsft)
+  HxN  (t! opposite-hand-release-mod @code lctl)
+  HcN  (t! opposite-hand-release-mod $copy lalt)
+  HvN  (t! opposite-hand-release-mod $pste lmet)
+  HmN  (t! opposite-hand-release-mod 0 lmet)
+  HcoN (t! opposite-hand-release-mod , lalt)
+  HdoN (t! opposite-hand-release-mod . lctl)
+  HslN (t! opposite-hand-release-mod ret rsft)
 
   ;; Vim nav mods (hrm2, rctl→cmd)
-  HaV  (t! opposite-hand-mod a ralt)
-  HsV  (t! opposite-hand-mod s $Cmod)
+  HaV  (t! opposite-hand-release-mod a ralt)
+  HsV  (t! opposite-hand-release-mod s $Cmod)
   HdV  (tap-hold              $tap-time $hold-time d                  (layer-while-held num))
   HfV  (t! opposite-hand-mod f lsft)
-  HgV  (t! opposite-hand-mod tab lalt)
-  HzV  (t! opposite-hand-mod z lsft)
-  HxV  (t! opposite-hand-mod x lmet)
-  HcV  (t! opposite-hand-mod c lalt)
-  HvV  (t! opposite-hand-mod v lmet)
+  HgV  (t! opposite-hand-release-mod tab lalt)
+  HzV  (t! opposite-hand-release-mod z lsft)
+  HxV  (t! opposite-hand-release-mod x lmet)
+  HcV  (t! opposite-hand-release-mod c lalt)
+  HvV  (t! opposite-hand-release-mod v lmet)
 
-  HhV  (t! opposite-hand-mod left lalt)
+  HhV  (t! opposite-hand-release-mod left lalt)
   HjV  (t! opposite-hand-mod down rsft)
   HkV  (tap-hold              $tap-time $hold-time up    (layer-while-held num))
-  HlV  (t! opposite-hand-mod right $Cmod)
-  HscV (t! opposite-hand-mod ' ralt)
-  HmV  (t! opposite-hand-mod spc lmet)
-  HcoV (t! opposite-hand-mod ] lalt)
-  HdoV (t! opposite-hand-mod . rctl)
-  HslV (t! opposite-hand-mod ret rsft)
+  HlV  (t! opposite-hand-release-mod right $Cmod)
+  HscV (t! opposite-hand-release-mod ' ralt)
+  HmV  (t! opposite-hand-release-mod spc lmet)
+  HcoV (t! opposite-hand-release-mod ] lalt)
+  HdoV (t! opposite-hand-release-mod . rctl)
+  HslV (t! opposite-hand-release-mod ret rsft)
 )
 
 (deflayer base
